@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Profile Settings</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="{{ theme if theme else 'dark' }}">
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        ResumeIQ AI
+    </div>
+
+    <div class="nav-icons">
+
+        <!-- LOGOUT -->
+
+        <a href="/logout" class="logout-btn">
+            Logout
+        </a>
+
+        <!-- SETTINGS -->
+
+        <div class="settings-container">
+
+            <div class="settings-icon"
+            onclick="toggleSettings()">
+
+                ⋮
+
+            </div>
+
+            <div class="settings-menu"
+            id="settingsMenu">
+
+                <a href="#"
+                onclick="toggleThemeMenu(event)">
+
+                    Theme
+
+                </a>
+
+                <!-- THEME OPTIONS -->
+
+                <div class="theme-options"
+                id="themeOptions">
+
+                    <a href="/set_theme/dark">
+    ☾ Dark Theme
+</a>
+
+<a href="/set_theme/light">
+    ☀︎ Light Theme
+</a>
+
+                </div>
+
+                <a href="/">
+                    Home
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- HERO SECTION -->
+
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <h1>
+            Profile Settings
+        </h1>
+
+        <p>
+            Update your profile details and manage
+            your ResumeIQ AI account settings.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- PROFILE CARD -->
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Profile Settings</h1>
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="fullname"
+                value="{{ user.fullname }}"
+                placeholder="Full Name"
+                required
+            >
+
+            <br><br>
+
+            <input
+                type="email"
+                name="email"
+                value="{{ user.email }}"
+                placeholder="Email"
+                required
+            >
+
+            <br><br>
+
+            <button type="submit">
+                Save Changes
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+function toggleSettings(){
+
+    const settings =
+    document.getElementById("settingsMenu");
+
+    settings.classList.toggle("show-menu");
+
+}
+
+function toggleThemeMenu(event){
+
+    event.preventDefault();
+
+    const theme =
+    document.getElementById("themeOptions");
+
+    theme.classList.toggle("show-theme");
+
+}
+
+</script>
+
+</body>
+
+</html>

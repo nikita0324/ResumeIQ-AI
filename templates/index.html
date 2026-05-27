@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ResumeIQ AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="{{ theme if theme else 'dark' }}">
+
+<nav class="navbar">
+
+    <div class="logo">
+        ResumeIQ AI
+    </div>
+
+    <div class="nav-icons">
+
+        <a href="/logout" class="logout-btn">
+            Logout
+        </a>
+
+        <div class="settings-container">
+
+            <div class="settings-icon" onclick="toggleSettings()">
+                ⋮
+            </div>
+
+            <div class="settings-menu" id="settingsMenu">
+
+                <a href="#" onclick="toggleThemeMenu(event)">
+                    Theme
+                </a>
+
+                <div class="theme-options" id="themeOptions">
+                    <a href="/set_theme/dark">
+                       ☾ Dark Theme
+</a>
+
+<a href="/set_theme/light">
+    ☀︎ Light Theme
+</a>
+
+
+
+                </div>
+
+                <!-- <a href="/profile">
+                    Profile Settings
+                </a> -->
+
+                <a href="#">
+                    Change Password
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <h1>
+            Build ATS Friendly Resume with AI
+        </h1>
+
+        <p>
+            Analyze your resume instantly, detect skills,
+            improve ATS score and get smart suggestions
+            using ResumeIQ AI.
+        </p>
+
+    </div>
+
+</section>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>AI Resume Analyzer</h1>
+
+        <p class="subtitle">
+            Upload your resume and detect your skills instantly.
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="upload-box">
+
+                <label for="resume-upload" class="custom-file-upload">
+                    Choose File
+                </label>
+
+                <input
+                    type="file"
+                    id="resume-upload"
+                    name="resume"
+                    required
+                    onchange="showFileName()"
+                >
+
+                <p id="file-name"></p>
+
+            </div>
+
+            <button type="submit">
+                Analyze Resume
+            </button>
+
+        </form>
+
+        {% if skills %}
+
+        <div class="result-box">
+
+            <p class="success-msg">
+                Resume Analyzed Successfully ✅
+            </p>
+
+            <h2 class="ats-score">
+                ATS Score: {{ ats_score }}%
+            </h2>
+
+            <div class="progress-container">
+
+                <div
+                    class="progress-bar"
+                    style="width: {{ ats_score }}%;"
+                >
+                    {{ ats_score }}%
+                </div>
+
+            </div>
+
+            <h2>Detected Skills</h2>
+
+            <div class="skills-container">
+
+                {% for skill in skills %}
+
+                    <span class="skill">
+                        {{ skill }}
+                    </span>
+
+                {% endfor %}
+
+                </div>
+
+            <div class="suggestion-box">
+
+                <h2>Resume Improvement Suggestions</h2>
+
+                <ul>
+
+                    {% for suggestion in suggestions %}
+
+                        <li>{{ suggestion }}</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<script>
+
+function showFileName(){
+
+    const input = document.getElementById("resume-upload");
+
+    const fileName = document.getElementById("file-name");
+
+    if(input.files.length > 0){
+
+        fileName.innerText =
+            "Selected File: " + input.files[0].name;
+
+    }
+
+}
+
+function toggleSettings(){
+
+    const settings =
+        document.getElementById("settingsMenu");
+
+    settings.classList.toggle("show-menu");
+
+}
+
+function toggleThemeMenu(event){
+
+    event.preventDefault();
+
+    const theme =
+        document.getElementById("themeOptions");
+
+    theme.classList.toggle("show-theme");
+
+}
+
+</script>
+
+</body>
+
+</html>
